@@ -1,4 +1,4 @@
-import SignIn from "@/Components/SignIn.jsx";
+import SignIn from "@/components/SignIn.jsx";
 
 export default function Home() {
   return (

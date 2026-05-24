@@ -1,6 +1,6 @@
 "use client";
 import Header from "@/components/Header";
-import Dashboard from "@/Components/Dashboard";
+import Dashboard from "@/components/Dashboard";
 
 export default function Home() {
   return (
