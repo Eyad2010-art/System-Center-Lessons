@@ -4,19 +4,22 @@ import React, { useEffect, useState } from "react";
 import { RiGraduationCapFill } from "react-icons/ri";
 import { IoSearch } from "react-icons/io5";
 
-const Header = () => {
+const Header = ({ search, setSearch }) => {
   const [initials, setInitials] = useState("");
 
   useEffect(() => {
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-
-    const currentUser = users[users.length - 1];
+    const currentUser = JSON.parse(
+      localStorage.getItem("currentUser")
+    );
 
     if (currentUser?.name) {
       const names = currentUser.name.split(" ");
 
-      const firstLetter = names[0]?.charAt(0).toUpperCase() || "";
-      const secondLetter = names[1]?.charAt(0).toUpperCase() || "";
+      const firstLetter =
+        names[0]?.charAt(0).toUpperCase() || "";
+
+      const secondLetter =
+        names[1]?.charAt(0).toUpperCase() || "";
 
       setInitials(firstLetter + secondLetter);
     }
@@ -26,11 +29,18 @@ const Header = () => {
     <header className="bg-white w-full p-4 shadow-md flex items-center justify-between">
       <div className="flex items-center gap-3">
         <div className="bg-green-700 p-3 rounded-2xl">
-          <RiGraduationCapFill size={30} className="text-white" />
+          <RiGraduationCapFill
+            size={30}
+            className="text-white"
+          />
         </div>
 
         <h1 className="text-2xl font-bold">
-          System <span className="text-green-600">Center</span> Lessons
+          System{" "}
+          <span className="text-green-600">
+            Center
+          </span>{" "}
+          Lessons
         </h1>
       </div>
 
@@ -40,6 +50,10 @@ const Header = () => {
         <input
           type="text"
           placeholder="Search..."
+          value={search}
+          onChange={(e) =>
+            setSearch(e.target.value)
+          }
           className="bg-transparent outline-none w-full"
         />
       </div>
