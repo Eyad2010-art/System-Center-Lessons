@@ -17,8 +17,7 @@ const Dashboard = () => {
 
   const [search, setSearch] = useState("");
 
-  const [showTeacherForm, setShowTeacherForm] =
-    useState(false);
+  const [showTeacherForm, setShowTeacherForm] = useState(false);
 
   const [teacherData, setTeacherData] = useState({
     name: "",
@@ -28,24 +27,15 @@ const Dashboard = () => {
   });
 
   useEffect(() => {
-    const savedTeachers =
-      JSON.parse(
-        localStorage.getItem("teachers")
-      ) || [];
+    if (typeof window === "undefined") return;
 
-    const savedStudents =
-      JSON.parse(
-        localStorage.getItem("students")
-      ) || [];
+    const savedTeachers = localStorage.getItem("teachers");
+    const savedStudents = localStorage.getItem("students");
+    const savedAttendance = localStorage.getItem("attendance");
 
-    const savedAttendance =
-      JSON.parse(
-        localStorage.getItem("attendance")
-      ) || [];
-
-    setTeachers(savedTeachers);
-    setStudents(savedStudents);
-    setAttendance(savedAttendance);
+    setTeachers(savedTeachers ? JSON.parse(savedTeachers) : []);
+    setStudents(savedStudents ? JSON.parse(savedStudents) : []);
+    setAttendance(savedAttendance ? JSON.parse(savedAttendance) : []);
   }, []);
 
   const handleTeacherChange = (e) => {
@@ -63,17 +53,10 @@ const Dashboard = () => {
       ...teacherData,
     };
 
-    const updatedTeachers = [
-      ...teachers,
-      newTeacher,
-    ];
+    const updatedTeachers = [...teachers, newTeacher];
 
     setTeachers(updatedTeachers);
-
-    localStorage.setItem(
-      "teachers",
-      JSON.stringify(updatedTeachers)
-    );
+    localStorage.setItem("teachers", JSON.stringify(updatedTeachers));
 
     setTeacherData({
       name: "",
@@ -85,139 +68,77 @@ const Dashboard = () => {
     setShowTeacherForm(false);
   };
 
-  const filteredTeachers = teachers.filter(
-    (teacher) =>
-      teacher.name
-        .toLowerCase()
-        .includes(search.toLowerCase())
+  const filteredTeachers = teachers.filter((teacher) =>
+    teacher.name.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
     <div className="bg-gray-100 min-h-screen">
-      <Header
-        search={search}
-        setSearch={setSearch}
-      />
-
       <div className="p-6">
-        <h1 className="text-3xl font-bold mb-6">
-          Dashboard
-        </h1>
+        <h1 className="text-3xl font-bold mb-6">Dashboard</h1>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
           <div className="bg-white rounded-2xl shadow-lg p-6 flex items-center justify-between">
             <div>
-              <p className="text-gray-500 mb-2">
-                Total Teachers
-              </p>
-
-              <h2 className="text-3xl font-bold">
-                {teachers.length}
-              </h2>
+              <p className="text-gray-500 mb-2">Total Teachers</p>
+              <h2 className="text-3xl font-bold">{teachers.length}</h2>
             </div>
-
             <div className="bg-green-100 p-4 rounded-2xl">
-              <FaChalkboardTeacher
-                size={35}
-                className="text-green-700"
-              />
+              <FaChalkboardTeacher size={35} className="text-green-700" />
             </div>
           </div>
 
           <div className="bg-white rounded-2xl shadow-lg p-6 flex items-center justify-between">
             <div>
-              <p className="text-gray-500 mb-2">
-                Total Students
-              </p>
-
-              <h2 className="text-3xl font-bold">
-                {students.length}
-              </h2>
+              <p className="text-gray-500 mb-2">Total Students</p>
+              <h2 className="text-3xl font-bold">{students.length}</h2>
             </div>
-
             <div className="bg-blue-100 p-4 rounded-2xl">
-              <PiStudentFill
-                size={35}
-                className="text-blue-700"
-              />
+              <PiStudentFill size={35} className="text-blue-700" />
             </div>
           </div>
 
           <div className="bg-white rounded-2xl shadow-lg p-6 flex items-center justify-between">
             <div>
-              <p className="text-gray-500 mb-2">
-                Today's Attendance
-              </p>
-
-              <h2 className="text-3xl font-bold">
-                {attendance.length}
-              </h2>
+              <p className="text-gray-500 mb-2">Today's Attendance</p>
+              <h2 className="text-3xl font-bold">{attendance.length}</h2>
             </div>
-
             <div className="bg-orange-100 p-4 rounded-2xl">
-              <MdOutlineFactCheck
-                size={35}
-                className="text-orange-700"
-              />
+              <MdOutlineFactCheck size={35} className="text-orange-700" />
             </div>
           </div>
         </div>
 
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold">
-            Teachers
-          </h2>
+          <h2 className="text-2xl font-bold">Teachers</h2>
 
-          <div className="flex gap-4">
-            <button
-              onClick={() =>
-                setShowTeacherForm(true)
-              }
-              className="bg-green-700 text-white px-5 py-3 rounded-xl hover:bg-green-800 transition"
-            >
-              Add Teacher
-            </button>
-          </div>
+          <button
+            onClick={() => setShowTeacherForm(true)}
+            className="bg-green-700 text-white px-5 py-3 rounded-xl hover:bg-green-800 transition">
+            Add Teacher
+          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTeachers.map((teacher) => (
             <div
               key={teacher.id}
-              onClick={() =>
-                router.push(
-                  `/teacher/${teacher.id}`
-                )
-              }
-              className="bg-white rounded-2xl shadow-lg p-6 cursor-pointer hover:scale-105 transition"
-            >
+              onClick={() => router.push(`/teacher/${teacher.id}`)}
+              className="bg-white rounded-2xl shadow-lg p-6 cursor-pointer hover:scale-105 transition">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-2xl font-bold">
-                    {teacher.name}
-                  </h3>
-
-                  <p className="text-gray-500">
-                    {teacher.subject}
-                  </p>
+                  <h3 className="text-2xl font-bold">{teacher.name}</h3>
+                  <p className="text-gray-500">{teacher.subject}</p>
                 </div>
 
                 <div className="bg-green-100 p-4 rounded-2xl">
-                  <FaChalkboardTeacher
-                    size={28}
-                    className="text-green-700"
-                  />
+                  <FaChalkboardTeacher size={28} className="text-green-700" />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <p>
-                  Time: {teacher.time}
-                </p>
-
-                <p>
-                  Phone: {teacher.phone}
-                </p>
+                <p>Time: {teacher.time}</p>
+                <p>Phone: {teacher.phone}</p>
               </div>
             </div>
           ))}
@@ -227,21 +148,15 @@ const Dashboard = () => {
           <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
             <form
               onSubmit={addTeacher}
-              className="bg-white w-[450px] p-8 rounded-3xl relative"
-            >
+              className="bg-white w-[450px] p-8 rounded-3xl relative">
               <button
                 type="button"
-                onClick={() =>
-                  setShowTeacherForm(false)
-                }
-                className="absolute top-5 right-5 text-2xl"
-              >
+                onClick={() => setShowTeacherForm(false)}
+                className="absolute top-5 right-5 text-2xl">
                 <IoClose />
               </button>
 
-              <h2 className="text-3xl font-bold mb-6">
-                Add Teacher
-              </h2>
+              <h2 className="text-3xl font-bold mb-6">Add Teacher</h2>
 
               <input
                 type="text"
